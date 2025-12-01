@@ -1,0 +1,361 @@
+
+<!doctype html>
+
+<html lang="en">  
+<head>  
+  <meta charset="utf-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />  
+  <title>Trading Journal — Full Website</title>  
+  <!-- Fonts -->  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">  
+  <style>  
+    :root{  
+      --bg:#071226; --card:#0f2740; --muted:#98a8bf; --accent:#3ea7ff; --glass:rgba(255,255,255,0.04);  
+      --radius:14px; --gap:14px; font-family:Inter,system-ui,Arial;  
+    }  
+    *{box-sizing:border-box}  
+    body{margin:0;background:linear-gradient(180deg,#041024 0%, #071226 100%);color:#e6f0ff;min-height:100vh}  
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.03)}  
+    header .brand{display:flex;gap:12px;align-items:center}  
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6ec1ff);display:flex;align-items:center;justify-content:center;color:#032032;font-weight:800}  
+    h1{margin:0;font-size:18px}  
+    .container{max-width:1100px;margin:28px auto;padding:0 18px}  .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}  
+@media(max-width:900px){.grid{grid-template-columns:1fr} .right{order:2}}  
+
+.card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}  
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}  
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:none;background:var(--glass);color:inherit;font-size:14px}  
+textarea{min-height:90px}  
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7bd0ff);color:#032032;font-weight:700;border:none;cursor:pointer}  
+.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}  
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}  
+.table-wrap{overflow:auto;margin-top:12px}  
+table{width:100%;border-collapse:collapse;font-size:13px}  
+th,td{padding:10px 8px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03)}  
+th{color:var(--muted);font-weight:600}  
+
+.pill{padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px}  
+.buy{background:rgba(64,196,96,0.12);color:#8ef0ad}  
+.sell{background:rgba(255,82,82,0.08);color:#ffb3b3}  
+
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}  
+.stat{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px;border-radius:12px;min-width:120px}  
+.stat h3{margin:0;font-size:18px}  
+.muted{color:var(--muted);font-size:13px}  
+
+.footer{padding:18px;text-align:center;color:var(--muted);font-size:13px}  
+.small{font-size:12px;color:var(--muted)}  
+
+.actions{display:flex;gap:8px}  
+.icon-btn{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:10px;cursor:pointer}  
+
+/* responsive tweaks */  
+@media(max-width:520px){header{padding:12px} .logo{width:38px;height:38px} .card{padding:14px}}
+
+  </style>  
+</head>  
+<body>  
+  <header>  
+    <div class="brand"><div class="logo">TJ</div><div><h1>Trading Journal</h1><div class="small">Track — Analyze — Improve</div></div></div>  
+    <div class="controls">  
+      <button id="exportCsv" class="btn secondary">Export CSV</button>  
+      <button id="exportPdf" class="btn">Export PDF</button>  
+    </div>  
+  </header>    <main class="container">  
+    <div class="grid">  
+      <section class="left">  
+        <div class="card">  
+          <h2 style="margin-top:0">New Trade Entry</h2>  
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">  
+            <div>  
+              <label>Date</label>  
+              <input type="date" id="date" />  
+            </div>  
+            <div>  
+              <label>Time</label>  
+              <input type="time" id="time" />  
+            </div>  
+          </div>  <label>Asset</label>  
+      <input id="asset" placeholder="Gold, EURUSD, BTCUSDT" />  
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">  
+        <div>  
+          <label>Direction</label>  
+          <select id="direction"><option>Buy</option><option>Sell</option></select>  
+        </div>  
+        <div>  
+          <label>Setup Type</label>  
+          <input id="setup" placeholder="SMC / Price Action / EMA" />  
+        </div>  
+      </div>  
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px">  
+        <div>  
+          <label>Entry Price</label>  
+          <input id="entry" type="number" step="any" />  
+        </div>  
+        <div>  
+          <label>Stop Loss</label>  
+          <input id="sl" type="number" step="any" />  
+        </div>  
+        <div>  
+          <label>Take Profit</label>  
+          <input id="tp" type="number" step="any" />  
+        </div>  
+      </div>  
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">  
+        <div>  
+          <label>Risk %</label>  
+          <input id="risk" type="number" step="any" placeholder="e.g. 1" />  
+        </div>  
+        <div>  
+          <label>Lot Size</label>  
+          <input id="lot" type="text" placeholder="e.g. 0.5" />  
+        </div>  
+      </div>  
+
+      <label style="margin-top:10px">Reason for Entry</label>  
+      <textarea id="reason" placeholder="Short note about confluence, market structure..."></textarea>  
+
+      <div style="display:flex;gap:10px;margin-top:12px">  
+        <button id="saveTrade" class="btn">Save Trade</button>  
+        <button id="clearForm" class="btn secondary">Clear</button>  
+      </div>  
+    </div>  
+
+    <div class="card" style="margin-top:18px">  
+      <h2 style="margin-top:0">Trades</h2>  
+      <div class="table-wrap">  
+        <table id="tradesTable">  
+          <thead>  
+            <tr><th>Date</th><th>Asset</th><th>Dir</th><th>Entry</th><th>SL</th><th>TP</th><th>RR</th><th>Result</th><th></th></tr>  
+          </thead>  
+          <tbody></tbody>  
+        </table>  
+      </div>  
+    </div>  
+
+  </section>  
+
+  <aside class="right">  
+    <div class="card">  
+      <h2 style="margin-top:0">Daily Summary</h2>  
+      <div class="summary" id="summary">  
+        <div class="stat"><div class="muted">Trades</div><h3 id="statTrades">0</h3></div>  
+        <div class="stat"><div class="muted">Wins</div><h3 id="statWins">0</h3></div>  
+        <div class="stat"><div class="muted">Losses</div><h3 id="statLosses">0</h3></div>  
+        <div class="stat"><div class="muted">Win Rate</div><h3 id="statWR">0%</h3></div>  
+        <div class="stat"><div class="muted">Net P/L</div><h3 id="statPL">0</h3></div>  
+      </div>  
+
+      <div style="margin-top:12px">  
+        <label>Quick Review</label>  
+        <textarea id="quickReview" placeholder="What went right / wrong today..."></textarea>  
+        <button id="saveReview" class="btn" style="margin-top:10px">Save Review</button>  
+      </div>  
+    </div>  
+
+    <div class="card" style="margin-top:18px">  
+      <h2 style="margin-top:0">Tools</h2>  
+      <div style="display:flex;flex-direction:column;gap:8px">  
+        <button id="importCsv" class="btn secondary">Import CSV</button>  
+        <input id="csvFile" type="file" accept="text/csv" style="display:none" />  
+        <button id="clearAll" class="btn secondary">Clear All Data</button>  
+        <div class="small" style="margin-top:8px">Data stored locally in your browser (localStorage). Use Export to backup.</div>  
+      </div>  
+    </div>  
+  </aside>  
+</div>  
+
+<div class="footer">Made with ❤️ — Trading Journal. Works offline in your browser.</div>
+
+  </main>    <!-- jsPDF CDN for PDF export -->    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>    <script>  
+    // Simple localStorage-based journal  
+    const STORAGE_KEY = 'trading_journal_v1';  
+    let trades = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');  
+  
+    const elems = {  
+      tbody: document.querySelector('#tradesTable tbody'),  
+      statTrades: document.getElementById('statTrades'),  
+      statWins: document.getElementById('statWins'),  
+      statLosses: document.getElementById('statLosses'),  
+      statWR: document.getElementById('statWR'),  
+      statPL: document.getElementById('statPL')  
+    };  
+  
+    function uid(){return Math.random().toString(36).slice(2,9)}  
+  
+    function saveStorage(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(trades)); render(); }  
+  
+    function calcRR(entry, sl, tp, dir){  
+      entry = Number(entry); sl = Number(sl); tp = Number(tp);  
+      if(!entry || !sl || !tp) return '';  
+      const risk = Math.abs(entry - sl);  
+      const reward = Math.abs(tp - entry);  
+      if(risk===0) return '';  
+      return (reward / risk).toFixed(2) + ':1';  
+    }  
+  
+    function render(){  
+      elems.tbody.innerHTML = '';  
+      let wins = 0, losses = 0, netPL = 0;  
+      trades.forEach(t => {  
+        const tr = document.createElement('tr');  
+        tr.innerHTML = `  
+          <td>${t.date} ${t.time || ''}</td>  
+          <td>${t.asset}</td>  
+          <td><span class="pill ${t.direction.toLowerCase()==='buy'?'buy':'sell'}">${t.direction}</span></td>  
+          <td>${t.entry||''}</td>  
+          <td>${t.sl||''}</td>  
+          <td>${t.tp||''}</td>  
+          <td>${calcRR(t.entry,t.sl,t.tp,t.direction)}</td>  
+          <td>${t.result||''}</td>  
+          <td style="white-space:nowrap">  
+            <button class="icon-btn" data-act="edit" data-id="${t.id}">Edit</button>  
+            <button class="icon-btn" data-act="del" data-id="${t.id}">Delete</button>  
+          </td>  
+        `;  
+        elems.tbody.appendChild(tr);  
+        if(t.result && t.result.toLowerCase() === 'win') wins++;  
+        if(t.result && t.result.toLowerCase() === 'loss') losses++;  
+        if(t.profit) netPL += Number(t.profit);  
+      });  
+      elems.statTrades.textContent = trades.length;  
+      elems.statWins.textContent = wins;  
+      elems.statLosses.textContent = losses;  
+      elems.statWR.textContent = trades.length? Math.round((wins/trades.length)*100) + '%':'0%';  
+      elems.statPL.textContent = netPL.toFixed(2);  
+    }  
+  
+    // load to form for edit  
+    function loadForm(id){  
+      const t = trades.find(x=>x.id===id); if(!t) return;  
+      document.getElementById('date').value = t.date || '';  
+      document.getElementById('time').value = t.time || '';  
+      document.getElementById('asset').value = t.asset || '';  
+      document.getElementById('direction').value = t.direction || 'Buy';  
+      document.getElementById('setup').value = t.setup || '';  
+      document.getElementById('entry').value = t.entry || '';  
+      document.getElementById('sl').value = t.sl || '';  
+      document.getElementById('tp').value = t.tp || '';  
+      document.getElementById('risk').value = t.risk || '';  
+      document.getElementById('lot').value = t.lot || '';  
+      document.getElementById('reason').value = t.reason || '';  
+      // set temporary editing id  
+      document.getElementById('saveTrade').dataset.edit = id;  
+      window.scrollTo({top:0,behavior:'smooth'});  
+    }  
+  
+    function deleteTrade(id){ trades = trades.filter(t=>t.id!==id); saveStorage(); }  
+  
+    document.getElementById('saveTrade').addEventListener('click', ()=>{  
+      const data = {  
+        id: document.getElementById('saveTrade').dataset.edit || uid(),  
+        date: document.getElementById('date').value,  
+        time: document.getElementById('time').value,  
+        asset: document.getElementById('asset').value,  
+        direction: document.getElementById('direction').value,  
+        setup: document.getElementById('setup').value,  
+        entry: document.getElementById('entry').value,  
+        sl: document.getElementById('sl').value,  
+        tp: document.getElementById('tp').value,  
+        risk: document.getElementById('risk').value,  
+        lot: document.getElementById('lot').value,  
+        reason: document.getElementById('reason').value,  
+        result: '', profit: 0  
+      };  
+      const editId = document.getElementById('saveTrade').dataset.edit;  
+      if(editId){ // replace  
+        trades = trades.map(t=> t.id===editId? {...data, id:editId}: t);  
+        delete document.getElementById('saveTrade').dataset.edit;  
+      } else {  
+        trades.unshift(data);  
+      }  
+      // clear form  
+      ['date','time','asset','entry','sl','tp','risk','lot','setup','reason'].forEach(id=>document.getElementById(id).value='');  
+      saveStorage();  
+    });  
+  
+    document.getElementById('clearForm').addEventListener('click', ()=>{  
+      ['date','time','asset','entry','sl','tp','risk','lot','setup','reason'].forEach(id=>document.getElementById(id).value='');  
+      delete document.getElementById('saveTrade').dataset.edit;  
+    });  
+  
+    // table button delegation  
+    document.querySelector('#tradesTable').addEventListener('click', e=>{  
+      const btn = e.target.closest('button'); if(!btn) return;  
+      const id = btn.dataset.id;  
+      if(btn.dataset.act==='edit') loadForm(id);  
+      if(btn.dataset.act==='del') { if(confirm('Delete this trade?')) deleteTrade(id); }  
+    });  
+  
+    // export CSV  
+    function toCSV(){  
+      const rows = [['Date','Time','Asset','Direction','Entry','SL','TP','Risk%','Lot','Setup','Result','Profit','Reason']];  
+      trades.forEach(t=> rows.push([t.date,t.time,t.asset,t.direction,t.entry,t.sl,t.tp,t.risk,t.lot,t.setup,t.result,t.profit,t.reason]));  
+      return rows.map(r=> r.map(c=> '"'+String(c||'')+'"').join(',')).join('\n');  
+    }  
+    document.getElementById('exportCsv').addEventListener('click', ()=>{  
+      const csv = toCSV();  
+      const blob = new Blob([csv],{type:'text/csv'});  
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'trading_journal.csv'; a.click();  
+    });  
+  
+    // export PDF (simple table)  
+    document.getElementById('exportPdf').addEventListener('click', async ()=>{  
+      const { jsPDF } = window.jspdf;  
+      const doc = new jsPDF({orientation:'landscape'});  
+      doc.setFontSize(12);  
+      doc.text('Trading Journal', 14, 16);  
+      const cols = ['Date','Asset','Dir','Entry','SL','TP','RR','Result'];  
+      const body = trades.map(t=> [t.date + ' ' + (t.time||''), t.asset, t.direction, t.entry||'', t.sl||'', t.tp||'', calcRR(t.entry,t.sl,t.tp,t.direction), t.result||'']);  
+      doc.autoTable({ head:[cols], body, startY:22 });  
+      doc.save('trading_journal.pdf');  
+    });  
+  
+    // import CSV (very basic)  
+    document.getElementById('importCsv').addEventListener('click', ()=> document.getElementById('csvFile').click());  
+    document.getElementById('csvFile').addEventListener('change', (e)=>{  
+      const file = e.target.files[0]; if(!file) return;  
+      const reader = new FileReader();  
+      reader.onload = ()=>{  
+        const text = reader.result;  
+        const lines = text.split(/\r?\n/).filter(Boolean);  
+        const parsed = lines.slice(1).map(l=>{  
+          const cols = l.split(',').map(c=> c.replace(/^"|"$/g,''));  
+          return { id: uid(), date: cols[0]||'', time:'', asset:cols[2]||cols[1]||'', direction:cols[3]||'Buy', entry:cols[4]||'', sl:cols[5]||'', tp:cols[6]||'', risk:cols[7]||'', lot:cols[8]||'', setup:cols[9]||'', result:cols[10]||'', profit:cols[11]||0, reason:cols[12]||'' };  
+        }).filter(r=>r.asset);  
+        trades = parsed.concat(trades);  
+        saveStorage();  
+        document.getElementById('csvFile').value = '';  
+      };  
+      reader.readAsText(file);  
+    });  
+  
+    // clear all  
+    document.getElementById('clearAll').addEventListener('click', ()=>{ if(confirm('Clear ALL data?')){ trades=[]; saveStorage(); } });  
+  
+    // save review  
+    document.getElementById('saveReview').addEventListener('click', ()=>{  
+      const txt = document.getElementById('quickReview').value;  
+      if(!txt) return alert('Write a short review first');  
+      const key = 'tj_review_' + new Date().toISOString().slice(0,10);  
+      localStorage.setItem(key, txt);  
+      alert('Review saved locally');  
+      document.getElementById('quickReview').value = '';  
+    });  
+  
+    // initialize  
+    render();  
+  
+    // load jsPDF autotable plugin dynamically if needed  
+    (function loadAutoTable(){  
+      const s = document.createElement('script');  
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js';  
+      s.onload = ()=>console.log('autotable loaded');  
+      document.head.appendChild(s);  
+    })();  
+  </script>  </body>  
+</html>  
